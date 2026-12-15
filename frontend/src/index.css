@@ -1,0 +1,25 @@
+
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Georgia", serif;
+  background: #FFF8F8;
+  color: #3D1726;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+::selection {
+  background: #A63D57;
+  color: white;
+}

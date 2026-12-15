@@ -30,3 +30,20 @@ class PostCreateView(CreateView):
     form_class = PostForm
     template_name = 'core/post_form.html'
     success_url = reverse_lazy('post-list')
+
+    
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+from .serializers import PostSerializer
+
+
+class PostListCreateAPI(generics.ListCreateAPIView):
+    queryset = Post.objects.all().order_by('-created_at')
+    serializer_class = PostSerializer
+    permission_classes = [AllowAny]
+
+
+class PostDetailAPI(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Post.objects.all()
+    serializer_class = PostSerializer
+    permission_classes = [AllowAny]
